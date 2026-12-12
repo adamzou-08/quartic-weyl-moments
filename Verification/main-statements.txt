@@ -1,0 +1,49 @@
+theorem Quartic.Moment.eighth_moment (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (M : Nat),
+      LE.le (OfNat.ofNat 1) M → LE.le
+        (intervalIntegral
+          (fun (α : Real) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) M)
+                (fun (x : Nat) =>
+                Complex.exp
+                  (HMul.hMul
+                    (Complex.ofReal
+                      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) α)
+                        (HPow.hPow (Nat.cast x) (OfNat.ofNat 4)))) Complex.I)))) (OfNat.ofNat 8)) (OfNat.ofNat 0)
+          (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)
+        (HMul.hMul C (HPow.hPow (Nat.cast M) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 44) (OfNat.ofNat 9)) ε))))) :=
+  _
+
+theorem Quartic.Moment.sixth_moment (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (M : Nat),
+      LE.le (OfNat.ofNat 1) M → LE.le
+        (intervalIntegral
+          (fun (α : Real) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) M)
+                (fun (x : Nat) =>
+                Complex.exp
+                  (HMul.hMul
+                    (Complex.ofReal
+                      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) α)
+                        (HPow.hPow (Nat.cast x) (OfNat.ofNat 4)))) Complex.I)))) (OfNat.ofNat 6)) (OfNat.ofNat 0)
+          (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)
+        (HMul.hMul C (HPow.hPow (Nat.cast M) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 31) (OfNat.ofNat 9)) ε))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 50194 declarations with no errors

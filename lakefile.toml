@@ -1,0 +1,13 @@
+name = "quarticreview"
+defaultTargets = ["Review"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Review"
+srcDir = "Lean"
+roots = ["Absorb","Layer","BoxCost","ShiftSupport","Coeff","DyadicPrimes","Expansion","Flags","Split","Gram","Triangle","LatticeBase","LatticeWidth","LatticeSize","LatticeDet","LatticeGram","LatticeScalar","Secant","Pivot","Pencil","PrimeAverage","PrimeWeight","Assembly","Reindex","Centered","Good","Incidence","Grid","LatticeReduce","NoLine","WeylShift","DivisorGrowth","FourthDiff","Primitive","Rectangle","PlaneCounts","FourierIntegral","Interval","ScaleLaws","MixedEnergy","TupleWeight","LatticeTransport","Proposition","MomentDef","ShiftIntegral","UniformScale","Exceptional","Chart","MomentLift","EquationFour","TupleCount","Reduction","TupleInject","Sixth","H_upper","ConcretePlane","LatticeChart","CubicBound","FiniteMoment","UniformCubic","QuarticMoment","UniformFour","Review"]
+moreLeanArgs = ["-DautoImplicit=false", "-DwarningAsError=true"]

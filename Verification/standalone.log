@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3b6b6319356249c87ee0b28e391fddcdac41bc5e789771ddccc3420118201871  QuarticStandalone.lean
+Quartic.Moment.eighth_moment (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∫ (α : ℝ) in 0..1, ‖∑ x ∈ Finset.Icc 1 M, Complex.exp (↑(2 * Real.pi * α * ↑x ^ 4) * Complex.I)‖ ^ 8 ≤
+            C * ↑M ^ (44 / 9 + ε)
+Quartic.Moment.sixth_moment (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∫ (α : ℝ) in 0..1, ‖∑ x ∈ Finset.Icc 1 M, Complex.exp (↑(2 * Real.pi * α * ↑x ^ 4) * Complex.I)‖ ^ 6 ≤
+            C * ↑M ^ (31 / 9 + ε)
+'Quartic.Moment.eighth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.Moment.sixth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.Moment.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quartic.PropThree.uniform_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting both moments and both uniform estimates
+ 336048985
+Lean default kernel accepts the solution
+theorem Quartic.Moment.eighth_moment (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (M : Nat),
+      LE.le (OfNat.ofNat 1) M → LE.le
+        (intervalIntegral
+          (fun (α : Real) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) M)
+                (fun (x : Nat) =>
+                Complex.exp
+                  (HMul.hMul
+                    (Complex.ofReal
+                      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) α)
+                        (HPow.hPow (Nat.cast x) (OfNat.ofNat 4)))) Complex.I)))) (OfNat.ofNat 8)) (OfNat.ofNat 0)
+          (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)
+        (HMul.hMul C (HPow.hPow (Nat.cast M) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 44) (OfNat.ofNat 9)) ε))))) :=
+  _
+
+theorem Quartic.Moment.sixth_moment (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (C : Real) =>
+    And (LT.lt (OfNat.ofNat 0) C)
+      (forall (M : Nat),
+      LE.le (OfNat.ofNat 1) M → LE.le
+        (intervalIntegral
+          (fun (α : Real) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum (Finset.Icc (OfNat.ofNat 1) M)
+                (fun (x : Nat) =>
+                Complex.exp
+                  (HMul.hMul
+                    (Complex.ofReal
+                      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) α)
+                        (HPow.hPow (Nat.cast x) (OfNat.ofNat 4)))) Complex.I)))) (OfNat.ofNat 6)) (OfNat.ofNat 0)
+          (OfNat.ofNat 1) MeasureTheory.MeasureSpace.volume)
+        (HMul.hMul C (HPow.hPow (Nat.cast M) (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 31) (OfNat.ofNat 9)) ε))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 50828 declarations with no errors
+PASS: QuarticStandalone
