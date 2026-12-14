@@ -1,6 +1,10 @@
 # The eighth moment of a quartic Weyl sum via projective incidence
 
-Review edition, 12 December 2026. The [eight-page note](Quartic-Moments.pdf) treats the ordinary unweighted sum over every integer from 1 to M. The proofs use no unproved mathematical conjecture. AI systems contributed substantially to the proof design, implementation and exposition. External mathematical review and priority assessment remain open.
+The [eight-page review note](Quartic-Moments.pdf) (12 December 2026) gives an elementary proof of a power saving over Hua's lemma for the unweighted quartic Weyl sum over all integers from 1 to M. The proofs of both moment bounds are fully formalised in Lean and independent of Bombieri–Lang.
+
+**Literature update (14 December 2026).** The word “conditional” on page 1 of the note refers to the original hypothesis of [3]. Combining [3] and [4] gives the stronger eighth-moment bound $I_8(M)\ll_\varepsilon M^{4+\varepsilon}$. Cauchy–Schwarz with the fourth-moment bound then gives $I_6(M)\ll_\varepsilon M^{3+\varepsilon}$.
+
+AI systems contributed substantially to the proof design, implementation and exposition. External mathematical review and priority assessment remain open.
 
 ## Inspect the statement first
 
@@ -59,4 +63,5 @@ The PDF is the paginated review copy. The [text](Quartic-Moments.md) and [TeX](Q
 
 1. T. D. Wooley, [Analytic Number Theory: The Circle Method](https://www.math.purdue.edu/~twooley/2023ant/2023antnotes.pdf#page=17), Lemma 4.1.
 2. K. Hughes and T. D. Wooley, [Discrete restriction for (x, x³) and related topics](https://doi.org/10.1093/imrn/rnab113), Theorem 4.1.
-3. M. Davidson and T. D. Wooley, [Bombieri–Lang, Hypothesis K*, and Waring's problem](https://hexagonmath.org/2612.01182v1), conditional on weak Bombieri–Lang.
+3. M. Davidson and T. D. Wooley, [Bombieri–Lang, Hypothesis K*, and Waring's problem](https://hexagonmath.org/2612.01182v1), Theorem 1.2. Davidson and Wooley originally assumed weak Bombieri–Lang over $\mathbb{Q}$ (Conjecture 1.1). The proof of strong Bombieri–Lang presented in the preprint [4] supplies this hypothesis.
+4. OpenAI, [Vojta’s conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=4), preprint dated 11 December 2026, §1.3, Theorem C(i) with $K=K'=\mathbb{Q}$ and $D=\varnothing$.
